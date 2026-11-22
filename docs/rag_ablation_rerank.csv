@@ -1,0 +1,5 @@
+config,model,reranker,doc_hit@5,doc_mrr,case_hit@5,case_mrr,p95_ms
+E,all-MiniLM-L6-v2,False,0.917,0.842,0.958,0.964,11.6
+H,all-MiniLM-L6-v2,True,0.917,0.888,1.0,1.0,188.7
+G,bge-small-en-v1.5,False,0.944,0.842,1.0,0.979,20.6
+I,bge-small-en-v1.5,True,1.0,0.931,1.0,1.0,251.0
