@@ -4,6 +4,7 @@ from rank_bm25 import BM25Okapi
 from sentence_transformers import SentenceTransformer
 
 _models = {}
+QUERY_PREFIX = {"BAAI/bge-small-en-v1.5": "Represent this sentence for searching relevant passages: "}
 
 
 def get_model(name):
@@ -20,12 +21,13 @@ class Index:
     def __init__(self, chunks, model_name="sentence-transformers/all-MiniLM-L6-v2"):
         self.chunks = chunks
         self.model = get_model(model_name)
+        self.prefix = QUERY_PREFIX.get(model_name, "")
         texts = [c["text"] for c in chunks]
         self.emb = self.model.encode(texts, batch_size=64, normalize_embeddings=True, show_progress_bar=False)
         self.bm25 = BM25Okapi([tok(t) for t in texts])
 
     def dense(self, q, k=20):
-        qv = self.model.encode([q], normalize_embeddings=True)[0]
+        qv = self.model.encode([self.prefix + q], normalize_embeddings=True)[0]
         top = np.argsort(-(self.emb @ qv))[:k]
         return [self.chunks[i] for i in top]
 

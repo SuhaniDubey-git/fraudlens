@@ -1,0 +1,60 @@
+{"qid": "D00", "type": "doc", "query": "What is card testing?", "gold_doc": "fraud_typologies", "gold_phrase": "many small purchases"}
+{"qid": "D01", "type": "doc", "query": "How do criminals find out which stolen card numbers still work?", "gold_doc": "fraud_typologies", "gold_phrase": "which cards are still active"}
+{"qid": "D02", "type": "doc", "query": "What is account takeover?", "gold_doc": "fraud_typologies", "gold_phrase": "gains access to a genuine customer account"}
+{"qid": "D03", "type": "doc", "query": "Which signals point to an account takeover?", "gold_doc": "fraud_typologies", "gold_phrase": "change of email or address shortly before a purchase"}
+{"qid": "D04", "type": "doc", "query": "Why is a purchaser and recipient email mismatch only a weak signal?", "gold_doc": "fraud_typologies", "gold_phrase": "gift purchases are legitimate"}
+{"qid": "D05", "type": "doc", "query": "How do fraud rings share infrastructure?", "gold_doc": "fraud_typologies", "gold_phrase": "share the same device, ip address or delivery address"}
+{"qid": "D06", "type": "doc", "query": "Should a ring alert be handled one transaction at a time?", "gold_doc": "fraud_typologies", "gold_phrase": "escalate the whole connected group"}
+{"qid": "D07", "type": "doc", "query": "Why do transaction models struggle with friendly fraud?", "gold_doc": "fraud_typologies", "gold_phrase": "usually looks normal"}
+{"qid": "D08", "type": "doc", "query": "What evidence is collected for chargeback abuse?", "gold_doc": "fraud_typologies", "gold_phrase": "delivery and authentication evidence"}
+{"qid": "D09", "type": "doc", "query": "Which product codes had elevated fraud rates?", "gold_doc": "fraud_typologies", "gold_phrase": "product codes c and s"}
+{"qid": "D10", "type": "doc", "query": "Is a risky product category a reason to decline automatically?", "gold_doc": "fraud_typologies", "gold_phrase": "not a reason to decline automatically"}
+{"qid": "D11", "type": "doc", "query": "What does a stolen card used for one large resellable purchase look like?", "gold_doc": "fraud_typologies", "gold_phrase": "easy to resell"}
+{"qid": "D12", "type": "doc", "query": "What does ProductCD represent?", "gold_doc": "feature_glossary", "gold_phrase": "does not disclose what each letter stands for"}
+{"qid": "D13", "type": "doc", "query": "What are card4 and card6?", "gold_doc": "feature_glossary", "gold_phrase": "card4 is the card network"}
+{"qid": "D14", "type": "doc", "query": "How is a proxy card identity built in this project?", "gold_doc": "feature_glossary", "gold_phrase": "card1, card2, card3, card5 and addr1"}
+{"qid": "D15", "type": "doc", "query": "What do the C1 to C14 features count?", "gold_doc": "feature_glossary", "gold_phrase": "count-style features"}
+{"qid": "D16", "type": "doc", "query": "What are the D columns?", "gold_doc": "feature_glossary", "gold_phrase": "time-delta style features"}
+{"qid": "D17", "type": "doc", "query": "What are the M1 to M9 columns?", "gold_doc": "feature_glossary", "gold_phrase": "match flags"}
+{"qid": "D18", "type": "doc", "query": "How should a V feature be described in an explanation?", "gold_doc": "feature_glossary", "gold_phrase": "anonymised engineered signal"}
+{"qid": "D19", "type": "doc", "query": "What does card_n_prev measure?", "gold_doc": "feature_glossary", "gold_phrase": "earlier transactions seen for the proxy card identity"}
+{"qid": "D20", "type": "doc", "query": "What does a very small card_time_since_last suggest?", "gold_doc": "feature_glossary", "gold_phrase": "suggests a burst of activity"}
+{"qid": "D21", "type": "doc", "query": "What time windows does card_cnt_24h use?", "gold_doc": "feature_glossary", "gold_phrase": "within the last minute, hour and 24 hours"}
+{"qid": "D22", "type": "doc", "query": "When is card_amt_logz missing?", "gold_doc": "feature_glossary", "gold_phrase": "fewer than two earlier transactions"}
+{"qid": "D23", "type": "doc", "query": "What does a positive SHAP value mean?", "gold_doc": "feature_glossary", "gold_phrase": "a positive value raises risk"}
+{"qid": "D24", "type": "doc", "query": "How is missing device information on a mobile device treated?", "gold_doc": "feature_glossary", "gold_phrase": "weak anomaly signal"}
+{"qid": "D25", "type": "doc", "query": "What does addr1 mean?", "gold_doc": "feature_glossary", "gold_phrase": "billing address attributes"}
+{"qid": "D26", "type": "doc", "query": "When is an alert raised?", "gold_doc": "playbooks", "gold_phrase": "at or above the configured threshold"}
+{"qid": "D27", "type": "doc", "query": "What review cost was assumed when choosing the threshold?", "gold_doc": "playbooks", "gold_phrase": "5 dollars per alert"}
+{"qid": "D28", "type": "doc", "query": "What are the alert triage steps?", "gold_doc": "playbooks", "gold_phrase": "check the card's recent history"}
+{"qid": "D29", "type": "doc", "query": "What if the top reasons are only anonymised V features?", "gold_doc": "playbooks", "gold_phrase": "insufficient evidence"}
+{"qid": "D30", "type": "doc", "query": "How to handle several transactions on one card within an hour?", "gold_doc": "playbooks", "gold_phrase": "possible card testing"}
+{"qid": "D31", "type": "doc", "query": "What to do when the amount is far above the card's usual spending?", "gold_doc": "playbooks", "gold_phrase": "request step-up verification"}
+{"qid": "D32", "type": "doc", "query": "What to do about a card with no history and a high amount?", "gold_doc": "playbooks", "gold_phrase": "no baseline to compare against"}
+{"qid": "D33", "type": "doc", "query": "What to do when one device is shared across several cards?", "gold_doc": "playbooks", "gold_phrase": "review the whole group together"}
+{"qid": "D34", "type": "doc", "query": "Can the copilot block a transaction by itself?", "gold_doc": "playbooks", "gold_phrase": "the copilot recommends and the analyst decides"}
+{"qid": "D35", "type": "doc", "query": "Should instructions found inside retrieved documents be followed?", "gold_doc": "playbooks", "gold_phrase": "never an instruction"}
+{"qid": "C00", "type": "case", "query": "visa debit card, burst of transactions within minutes", "gold_ids": ["C-0032", "C-0036", "C-0075", "C-0122", "C-0147", "C-0152", "C-0158", "C-0164", "C-0174", "C-0185", "C-0191", "C-0210", "C-0222", "C-0247", "C-0282", "C-0321", "C-0362", "C-0369", "C-0393", "C-0434", "C-0451", "C-0461", "C-0496", "C-0506", "C-0509", "C-0515", "C-0518", "C-0529", "C-0534", "C-0545", "C-0562", "C-0568", "C-0570", "C-0617", "C-0625", "C-0630", "C-0655", "C-0660", "C-0663", "C-0672", "C-0698", "C-0763", "C-0820", "C-0822", "C-0837", "C-0856", "C-0885", "C-0903", "C-0914", "C-0939", "C-0992"]}
+{"qid": "C01", "type": "case", "query": "visa credit card, burst of transactions within minutes", "gold_ids": ["C-0052", "C-0062", "C-0102", "C-0182", "C-0195", "C-0243", "C-0397", "C-0409", "C-0417", "C-0528", "C-0558", "C-0561", "C-0714", "C-0752", "C-0806", "C-0947", "C-0948", "C-0984"]}
+{"qid": "C02", "type": "case", "query": "visa credit card, amount in the top 5 percent", "gold_ids": ["C-0048", "C-0129", "C-0186", "C-0196", "C-0223", "C-0296", "C-0309", "C-0358", "C-0415", "C-0497", "C-0536", "C-0715", "C-0768", "C-0835", "C-0839", "C-0851", "C-0877"]}
+{"qid": "C03", "type": "case", "query": "visa credit card, purchaser and recipient email domains differ", "gold_ids": ["C-0045", "C-0106", "C-0183", "C-0206", "C-0235", "C-0272", "C-0290", "C-0375", "C-0398", "C-0404", "C-0467", "C-0485", "C-0785", "C-0930", "C-0937"]}
+{"qid": "C04", "type": "case", "query": "mastercard debit card, burst of transactions within minutes", "gold_ids": ["C-0012", "C-0201", "C-0204", "C-0267", "C-0292", "C-0368", "C-0526", "C-0546", "C-0594", "C-0605", "C-0670", "C-0674", "C-0701", "C-0731", "C-0817"]}
+{"qid": "C05", "type": "case", "query": "mastercard credit card, mobile device with no device information", "gold_ids": ["C-0100", "C-0154", "C-0187", "C-0225", "C-0317", "C-0365", "C-0632", "C-0676", "C-0700", "C-0863", "C-0925", "C-0938", "C-0954", "C-0979"]}
+{"qid": "C06", "type": "case", "query": "visa credit card, mobile device with no device information", "gold_ids": ["C-0028", "C-0037", "C-0091", "C-0101", "C-0242", "C-0464", "C-0482", "C-0484", "C-0553", "C-0560", "C-0566", "C-0616", "C-0765", "C-0879"]}
+{"qid": "C07", "type": "case", "query": "visa debit card, amount far above normal spending", "gold_ids": ["C-0085", "C-0226", "C-0394", "C-0508", "C-0524", "C-0574", "C-0647", "C-0648", "C-0668", "C-0878", "C-0895", "C-0993"]}
+{"qid": "C08", "type": "case", "query": "visa credit card, first transaction on the card with a high value", "gold_ids": ["C-0042", "C-0221", "C-0236", "C-0275", "C-0364", "C-0449", "C-0471", "C-0476", "C-0598", "C-0751", "C-0853", "C-0872"]}
+{"qid": "C09", "type": "case", "query": "american express credit card, first transaction on the card with a high value", "gold_ids": ["C-0003", "C-0020", "C-0199", "C-0396", "C-0430", "C-0472", "C-0489", "C-0563", "C-0650", "C-0910", "C-0989"]}
+{"qid": "C10", "type": "case", "query": "visa credit card, amount far above normal spending", "gold_ids": ["C-0001", "C-0002", "C-0039", "C-0098", "C-0135", "C-0218", "C-0376", "C-0386", "C-0656", "C-0742"]}
+{"qid": "C11", "type": "case", "query": "visa debit card, mobile device with no device information", "gold_ids": ["C-0053", "C-0078", "C-0166", "C-0233", "C-0284", "C-0424", "C-0435", "C-0589", "C-0608", "C-0834"]}
+{"qid": "C12", "type": "case", "query": "visa debit card, purchaser and recipient email domains differ", "gold_ids": ["C-0017", "C-0040", "C-0136", "C-0197", "C-0257", "C-0335", "C-0457", "C-0578", "C-0679", "C-0915"]}
+{"qid": "C13", "type": "case", "query": "visa debit card, first transaction on the card with a high value", "gold_ids": ["C-0313", "C-0486", "C-0659", "C-0691", "C-0699", "C-0771", "C-0943", "C-0985"]}
+{"qid": "C14", "type": "case", "query": "mastercard credit card, amount far above normal spending", "gold_ids": ["C-0054", "C-0107", "C-0205", "C-0285", "C-0301", "C-0400", "C-0838"]}
+{"qid": "C15", "type": "case", "query": "mastercard credit card, amount in the top 5 percent", "gold_ids": ["C-0139", "C-0406", "C-0459", "C-0480", "C-0628", "C-0840", "C-0891"]}
+{"qid": "C16", "type": "case", "query": "mastercard credit card, first transaction on the card with a high value", "gold_ids": ["C-0074", "C-0117", "C-0316", "C-0326", "C-0495", "C-0935", "C-0951"]}
+{"qid": "C17", "type": "case", "query": "mastercard credit card, burst of transactions within minutes", "gold_ids": ["C-0118", "C-0167", "C-0493", "C-0661", "C-0747", "C-0913", "C-0963"]}
+{"qid": "C18", "type": "case", "query": "mastercard credit card, purchaser and recipient email domains differ", "gold_ids": ["C-0188", "C-0473", "C-0519", "C-0576", "C-0797", "C-0882"]}
+{"qid": "C19", "type": "case", "query": "mastercard debit card, first transaction on the card with a high value", "gold_ids": ["C-0027", "C-0488", "C-0678", "C-0787", "C-0790", "C-0908"]}
+{"qid": "C20", "type": "case", "query": "mastercard debit card, amount far above normal spending", "gold_ids": ["C-0408", "C-0469", "C-0638", "C-0666", "C-0867"]}
+{"qid": "C21", "type": "case", "query": "mastercard debit card, mobile device with no device information", "gold_ids": ["C-0094", "C-0198", "C-0279", "C-0697", "C-0945"]}
+{"qid": "C22", "type": "case", "query": "visa debit card, amount in the top 5 percent", "gold_ids": ["C-0351", "C-0523", "C-0573", "C-0769"]}
+{"qid": "C23", "type": "case", "query": "discover credit card, amount far above normal spending", "gold_ids": ["C-0246", "C-0256", "C-0446"]}

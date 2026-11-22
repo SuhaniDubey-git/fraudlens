@@ -1,0 +1,8 @@
+config,chunking,model,mode,doc_hit@5,doc_mrr,case_hit@5,case_mrr,p95_ms
+A,fixed150,all-MiniLM-L6-v2,dense,0.722,0.622,0.875,0.78,8.6
+B,fixed60,all-MiniLM-L6-v2,dense,0.861,0.681,0.875,0.78,8.4
+C,structure,all-MiniLM-L6-v2,dense,1.0,0.887,0.875,0.801,7.8
+D,structure,all-MiniLM-L6-v2,bm25,0.972,0.869,1.0,0.875,1.9
+E,structure,all-MiniLM-L6-v2,hybrid,1.0,0.951,0.958,0.964,11.3
+F,structure,bge-small-en-v1.5,dense,1.0,0.972,0.875,0.823,16.4
+G,structure,bge-small-en-v1.5,hybrid,1.0,0.958,1.0,0.979,18.6
