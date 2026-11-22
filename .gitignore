@@ -6,3 +6,4 @@ __pycache__/
 mlruns/
 mlflow.db
 .ipynb_checkpoints/
+models/
