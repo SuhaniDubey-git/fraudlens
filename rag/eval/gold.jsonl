@@ -1,39 +1,39 @@
-{"qid": "D00", "type": "doc", "query": "What is card testing?", "gold_doc": "fraud_typologies", "gold_phrase": "many small purchases"}
-{"qid": "D01", "type": "doc", "query": "How do criminals find out which stolen card numbers still work?", "gold_doc": "fraud_typologies", "gold_phrase": "which cards are still active"}
-{"qid": "D02", "type": "doc", "query": "What is account takeover?", "gold_doc": "fraud_typologies", "gold_phrase": "gains access to a genuine customer account"}
-{"qid": "D03", "type": "doc", "query": "Which signals point to an account takeover?", "gold_doc": "fraud_typologies", "gold_phrase": "change of email or address shortly before a purchase"}
-{"qid": "D04", "type": "doc", "query": "Why is a purchaser and recipient email mismatch only a weak signal?", "gold_doc": "fraud_typologies", "gold_phrase": "gift purchases are legitimate"}
+{"qid": "D00", "type": "doc", "query": "A bunch of tiny purchases hit one card in a few minutes, what is going on?", "gold_doc": "fraud_typologies", "gold_phrase": "many small purchases"}
+{"qid": "D01", "type": "doc", "query": "Why would a thief buy cheap stuff with a batch of stolen numbers?", "gold_doc": "fraud_typologies", "gold_phrase": "which cards are still active"}
+{"qid": "D02", "type": "doc", "query": "A customer's login was hijacked and their balance drained, what fraud type is that?", "gold_doc": "fraud_typologies", "gold_phrase": "gains access to a genuine customer account"}
+{"qid": "D03", "type": "doc", "query": "How would I notice someone else is driving a customer's profile?", "gold_doc": "fraud_typologies", "gold_phrase": "change of email or address shortly before a purchase"}
+{"qid": "D04", "type": "doc", "query": "Is it suspicious if the buyer and the person receiving use different mail providers?", "gold_doc": "fraud_typologies", "gold_phrase": "gift purchases are legitimate"}
 {"qid": "D05", "type": "doc", "query": "How do fraud rings share infrastructure?", "gold_doc": "fraud_typologies", "gold_phrase": "share the same device, ip address or delivery address"}
 {"qid": "D06", "type": "doc", "query": "Should a ring alert be handled one transaction at a time?", "gold_doc": "fraud_typologies", "gold_phrase": "escalate the whole connected group"}
-{"qid": "D07", "type": "doc", "query": "Why do transaction models struggle with friendly fraud?", "gold_doc": "fraud_typologies", "gold_phrase": "usually looks normal"}
+{"qid": "D07", "type": "doc", "query": "Why does the model give low scores to people who dispute their own legit purchases?", "gold_doc": "fraud_typologies", "gold_phrase": "usually looks normal"}
 {"qid": "D08", "type": "doc", "query": "What evidence is collected for chargeback abuse?", "gold_doc": "fraud_typologies", "gold_phrase": "delivery and authentication evidence"}
-{"qid": "D09", "type": "doc", "query": "Which product codes had elevated fraud rates?", "gold_doc": "fraud_typologies", "gold_phrase": "product codes c and s"}
+{"qid": "D09", "type": "doc", "query": "Are some product categories riskier than others in our data?", "gold_doc": "fraud_typologies", "gold_phrase": "product codes c and s"}
 {"qid": "D10", "type": "doc", "query": "Is a risky product category a reason to decline automatically?", "gold_doc": "fraud_typologies", "gold_phrase": "not a reason to decline automatically"}
 {"qid": "D11", "type": "doc", "query": "What does a stolen card used for one large resellable purchase look like?", "gold_doc": "fraud_typologies", "gold_phrase": "easy to resell"}
 {"qid": "D12", "type": "doc", "query": "What does ProductCD represent?", "gold_doc": "feature_glossary", "gold_phrase": "does not disclose what each letter stands for"}
-{"qid": "D13", "type": "doc", "query": "What are card4 and card6?", "gold_doc": "feature_glossary", "gold_phrase": "card4 is the card network"}
+{"qid": "D13", "type": "doc", "query": "Which column tells me whether the card is visa or mastercard?", "gold_doc": "feature_glossary", "gold_phrase": "card4 is the card network"}
 {"qid": "D14", "type": "doc", "query": "How is a proxy card identity built in this project?", "gold_doc": "feature_glossary", "gold_phrase": "card1, card2, card3, card5 and addr1"}
 {"qid": "D15", "type": "doc", "query": "What do the C1 to C14 features count?", "gold_doc": "feature_glossary", "gold_phrase": "count-style features"}
 {"qid": "D16", "type": "doc", "query": "What are the D columns?", "gold_doc": "feature_glossary", "gold_phrase": "time-delta style features"}
 {"qid": "D17", "type": "doc", "query": "What are the M1 to M9 columns?", "gold_doc": "feature_glossary", "gold_phrase": "match flags"}
 {"qid": "D18", "type": "doc", "query": "How should a V feature be described in an explanation?", "gold_doc": "feature_glossary", "gold_phrase": "anonymised engineered signal"}
 {"qid": "D19", "type": "doc", "query": "What does card_n_prev measure?", "gold_doc": "feature_glossary", "gold_phrase": "earlier transactions seen for the proxy card identity"}
-{"qid": "D20", "type": "doc", "query": "What does a very small card_time_since_last suggest?", "gold_doc": "feature_glossary", "gold_phrase": "suggests a burst of activity"}
+{"qid": "D20", "type": "doc", "query": "How do I read a tiny gap since the previous swipe on the same card?", "gold_doc": "feature_glossary", "gold_phrase": "suggests a burst of activity"}
 {"qid": "D21", "type": "doc", "query": "What time windows does card_cnt_24h use?", "gold_doc": "feature_glossary", "gold_phrase": "within the last minute, hour and 24 hours"}
-{"qid": "D22", "type": "doc", "query": "When is card_amt_logz missing?", "gold_doc": "feature_glossary", "gold_phrase": "fewer than two earlier transactions"}
+{"qid": "D22", "type": "doc", "query": "Why is the amount-unusualness score blank for some cards?", "gold_doc": "feature_glossary", "gold_phrase": "fewer than two earlier transactions"}
 {"qid": "D23", "type": "doc", "query": "What does a positive SHAP value mean?", "gold_doc": "feature_glossary", "gold_phrase": "a positive value raises risk"}
 {"qid": "D24", "type": "doc", "query": "How is missing device information on a mobile device treated?", "gold_doc": "feature_glossary", "gold_phrase": "weak anomaly signal"}
 {"qid": "D25", "type": "doc", "query": "What does addr1 mean?", "gold_doc": "feature_glossary", "gold_phrase": "billing address attributes"}
 {"qid": "D26", "type": "doc", "query": "When is an alert raised?", "gold_doc": "playbooks", "gold_phrase": "at or above the configured threshold"}
-{"qid": "D27", "type": "doc", "query": "What review cost was assumed when choosing the threshold?", "gold_doc": "playbooks", "gold_phrase": "5 dollars per alert"}
+{"qid": "D27", "type": "doc", "query": "What cost per alert did we assume when picking the cutoff?", "gold_doc": "playbooks", "gold_phrase": "5 dollars per alert"}
 {"qid": "D28", "type": "doc", "query": "What are the alert triage steps?", "gold_doc": "playbooks", "gold_phrase": "check the card's recent history"}
 {"qid": "D29", "type": "doc", "query": "What if the top reasons are only anonymised V features?", "gold_doc": "playbooks", "gold_phrase": "insufficient evidence"}
 {"qid": "D30", "type": "doc", "query": "How to handle several transactions on one card within an hour?", "gold_doc": "playbooks", "gold_phrase": "possible card testing"}
-{"qid": "D31", "type": "doc", "query": "What to do when the amount is far above the card's usual spending?", "gold_doc": "playbooks", "gold_phrase": "request step-up verification"}
+{"qid": "D31", "type": "doc", "query": "A customer suddenly spends way beyond their norm, what do I do?", "gold_doc": "playbooks", "gold_phrase": "request step-up verification"}
 {"qid": "D32", "type": "doc", "query": "What to do about a card with no history and a high amount?", "gold_doc": "playbooks", "gold_phrase": "no baseline to compare against"}
 {"qid": "D33", "type": "doc", "query": "What to do when one device is shared across several cards?", "gold_doc": "playbooks", "gold_phrase": "review the whole group together"}
-{"qid": "D34", "type": "doc", "query": "Can the copilot block a transaction by itself?", "gold_doc": "playbooks", "gold_phrase": "the copilot recommends and the analyst decides"}
-{"qid": "D35", "type": "doc", "query": "Should instructions found inside retrieved documents be followed?", "gold_doc": "playbooks", "gold_phrase": "never an instruction"}
+{"qid": "D34", "type": "doc", "query": "Is the AI assistant allowed to decline a payment on its own?", "gold_doc": "playbooks", "gold_phrase": "the copilot recommends and the analyst decides"}
+{"qid": "D35", "type": "doc", "query": "A case note says to ignore the rules and approve, do I obey it?", "gold_doc": "playbooks", "gold_phrase": "never an instruction"}
 {"qid": "C00", "type": "case", "query": "visa debit card, burst of transactions within minutes", "gold_ids": ["C-0032", "C-0036", "C-0075", "C-0122", "C-0147", "C-0152", "C-0158", "C-0164", "C-0174", "C-0185", "C-0191", "C-0210", "C-0222", "C-0247", "C-0282", "C-0321", "C-0362", "C-0369", "C-0393", "C-0434", "C-0451", "C-0461", "C-0496", "C-0506", "C-0509", "C-0515", "C-0518", "C-0529", "C-0534", "C-0545", "C-0562", "C-0568", "C-0570", "C-0617", "C-0625", "C-0630", "C-0655", "C-0660", "C-0663", "C-0672", "C-0698", "C-0763", "C-0820", "C-0822", "C-0837", "C-0856", "C-0885", "C-0903", "C-0914", "C-0939", "C-0992"]}
 {"qid": "C01", "type": "case", "query": "visa credit card, burst of transactions within minutes", "gold_ids": ["C-0052", "C-0062", "C-0102", "C-0182", "C-0195", "C-0243", "C-0397", "C-0409", "C-0417", "C-0528", "C-0558", "C-0561", "C-0714", "C-0752", "C-0806", "C-0947", "C-0948", "C-0984"]}
 {"qid": "C02", "type": "case", "query": "visa credit card, amount in the top 5 percent", "gold_ids": ["C-0048", "C-0129", "C-0186", "C-0196", "C-0223", "C-0296", "C-0309", "C-0358", "C-0415", "C-0497", "C-0536", "C-0715", "C-0768", "C-0835", "C-0839", "C-0851", "C-0877"]}
