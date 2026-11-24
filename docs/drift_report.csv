@@ -1,0 +1,6 @@
+window,n_rows,score_psi,score_status,top_feats_major_psi,worst_feature,worst_psi,worst_ks,retrain_flag
+1,35433,0.001,stable,0,card_n_prev,0.201,0.178,False
+2,35433,0.002,stable,0,card_n_prev,0.211,0.172,False
+3,35432,0.002,stable,0,card_n_prev,0.249,0.195,False
+4,35432,0.007,stable,0,card_n_prev,0.232,0.192,False
+5,35432,0.005,stable,1,card_n_prev,0.329,0.216,False
