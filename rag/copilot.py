@@ -26,9 +26,14 @@ def retrieve_evidence(index, query, k=5, pool=20):
 def build_query(tx, reasons, question=None):
     if question:
         return question
+    hints = []
+    if tx["txns_last_hour"] >= 3:
+        hints.append("burst of transactions within minutes")
+    if tx["prior_txns_on_card"] <= 1 and tx["amount"] > 150:
+        hints.append("first transaction on the card with a high value")
     sig = ", ".join(r["feature"] for r in reasons[:3])
     return (f"{tx['card_network']} {tx['card_type']} card, ${tx['amount']:.2f} purchase, "
-            f"{tx['txns_last_hour']} transactions in the last hour, "
+            f"{' and '.join(hints)}. {tx['txns_last_hour']} transactions in the last hour, "
             f"{tx['prior_txns_on_card']} earlier transactions. Model signals: {sig}")
 
 
@@ -73,6 +78,8 @@ def template_answer(tx, reasons, evidence, score=None, threshold=None, min_score
                 and f"Pattern: {pattern} (" in e["text"]]
         action = Counter(acts).most_common(1)[0][0] if acts else "Escalate to a senior analyst for manual review."
         confidence = round(n / len(cases), 2)
+        if pattern == "other":
+            confidence = min(confidence, 0.3)        
         summary = f"{head}{sig}{len(cases)} similar past cases retrieved; {n} show the pattern '{pattern}'."
         cites = [e["id"] for e in cases] + [e["id"] for e in docs[:2]]
         return {"status": "answered", "summary": summary, "likely_pattern": pattern,
