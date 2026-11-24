@@ -1,6 +1,6 @@
 import pandas as pd
 from ml.src.features import add_velocity_features
-
+from ml.src.graph import add_graph_features
 DROP = ["isFraud", "TransactionID", "TransactionDT"]
 
 
@@ -12,8 +12,11 @@ def load_sorted(path="data/train_merged.parquet"):
 def make_splits(df, feature_set="base"):
     """Time-ordered 70/15/15 split. Velocity features are computed on the full
     timeline first (they only use past rows), then the frame is split."""
-    if feature_set == "velocity":
+    if feature_set in ("velocity", "graph"):
         df = add_velocity_features(df)
+    if feature_set == "graph":
+        df = add_graph_features(df)   
+    
     n = len(df)
     parts = {
         "train": df.iloc[: int(n * 0.70)].copy(),
