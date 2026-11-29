@@ -1,3 +1,4 @@
+![CI](https://github.com/SuhaniDubey-git/fraudlens/actions/workflows/ci.yml/badge.svg)
 # FraudLens
 
 Fraud detection on the IEEE-CIS dataset with explainable scores (SHAP), a cost-based alert threshold, drift monitoring, and a retrieval-based analyst copilot with citations and guardrails. Every claim in this repo has a measured number behind it: see docs/evaluation.md.
