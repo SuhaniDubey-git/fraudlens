@@ -94,3 +94,19 @@ The copilot currently uses a deterministic template, not an LLM. No faithfulness
 ## Not yet measured
 
 Streaming throughput, scoring latency, recovery after killing a service, and the analyst feedback loop. The Docker stack has not run yet.
+
+## Scoring service (single process, no Docker)
+
+FastAPI + in-memory per-card state + SQLite. One sequential client, 3,000 held-out events, laptop CPU.
+
+| Metric | Value |
+| --- | --- |
+| Failures | 0 of 3,000 |
+| Server latency p50 / p95 / p99 | 37.4 / 75.2 / 100.6 ms |
+| Alerts (with SHAP) p50 / p95 | 73.1 / 96.5 ms |
+| Non-alerts p50 / p95 | 30.8 / 44.6 ms |
+| Single-client rate | 24.5 events/s (not a capacity figure) |
+| Online vs offline score parity | max diff 0.00 over 300 rows |
+| Idempotency | 50 replayed events returned stored results, no new rows |
+
+Not measured: concurrent load, Kafka path, recovery after killing a process.
