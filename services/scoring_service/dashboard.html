@@ -1,0 +1,64 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>FraudLens</title>
+<style>
+ body{font-family:system-ui,sans-serif;margin:0;background:#f5f6f8;color:#1a1a1a}
+ header{background:#1f2a44;color:#fff;padding:12px 20px;display:flex;justify-content:space-between}
+ main{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px}
+ section{background:#fff;border-radius:8px;padding:12px;box-shadow:0 1px 3px #0002}
+ table{width:100%;border-collapse:collapse;font-size:13px}
+ td,th{padding:4px 6px;border-bottom:1px solid #eee;text-align:left}
+ tr.alert{background:#ffe9e9;cursor:pointer} tr.ok{cursor:pointer}
+ .bar{height:12px;background:#d33;display:inline-block} .bar.neg{background:#3a7}
+ button{margin-right:6px;padding:5px 10px;cursor:pointer}
+ input{width:70%;padding:5px} pre{white-space:pre-wrap;font-size:12px}
+</style></head><body>
+<header><b>FraudLens</b><span id="health"></span></header>
+<main>
+ <section><h3>Live feed</h3>
+  <table id="feed"><tr><th>ID</th><th>Amount</th><th>Score</th></tr></table></section>
+ <section><h3>Case</h3><div id="case">Click a transaction.</div></section>
+ <section><h3>Alert queue</h3>
+  <table id="alerts"><tr><th>ID</th><th>Amount</th><th>Score</th></tr></table></section>
+ <section><h3>Copilot</h3>
+  <input id="q" placeholder="Optional question, e.g. What should I do when evidence is weak?">
+  <button onclick="ask()">Ask</button><pre id="cop">Select a transaction first.</pre></section>
+</main>
+<script>
+let cur=null;
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+async function j(u,o){return (await fetch(u,o)).json()}
+function rows(list){return list.map(t=>`<tr class="${t.is_alert?'alert':'ok'}" onclick="pick(${t.transaction_id})">
+ <td>${t.transaction_id}</td><td>$${t.amount.toFixed(2)}</td><td>${t.score.toFixed(3)}</td></tr>`).join('')}
+async function refresh(){
+ const h=await j('/health');
+ document.getElementById('health').textContent=`mode: ${h.mode} | scored: ${h.rows_scored}`;
+ const tx=await j('/transactions?limit=25');
+ document.getElementById('feed').innerHTML='<tr><th>ID</th><th>Amount</th><th>Score</th></tr>'+rows(tx);
+ const al=await j('/alerts?limit=25');
+ document.getElementById('alerts').innerHTML='<tr><th>ID</th><th>Amount</th><th>Score</th></tr>'+
+  rows(al.map(a=>({...a,is_alert:true})));
+ window._al=al;
+}
+async function pick(id){
+ cur=id;
+ const a=(window._al||[]).find(x=>x.transaction_id===id);
+ let html=`<b>Transaction ${id}</b>`;
+ if(a){
+  html+=` score ${a.score.toFixed(3)}<br><br>`;
+  const m=Math.max(...a.reasons.map(r=>Math.abs(r.shap)),0.01);
+  html+=a.reasons.map(r=>`<div>${esc(r.feature)} = ${r.value}<br><span class="bar ${r.shap<0?'neg':''}" style="width:${Math.abs(r.shap)/m*200}px"></span> ${r.shap}</div>`).join('');
+ } else html+='<br>Not an alert, so no SHAP reasons were computed.';
+ html+=`<br><button onclick="act('confirm_fraud')">Confirm fraud</button><button onclick="act('mark_legit')">Legit</button><button onclick="act('escalate')">Escalate</button>`;
+ document.getElementById('case').innerHTML=html;
+ document.getElementById('cop').textContent='Ready. Click Ask.';
+}
+async function act(a){await j('/actions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({transaction_id:cur,action:a})});alert('Saved: '+a)}
+async function ask(){
+ if(!cur){return}
+ document.getElementById('cop').textContent='Thinking (first call loads models)...';
+ const r=await j('/copilot/'+cur,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:document.getElementById('q').value})});
+ document.getElementById('cop').textContent=r.detail?r.detail:
+  `status: ${r.status}\npattern: ${r.likely_pattern} (confidence ${r.confidence})\n${r.summary}\naction: ${r.recommended_action}\ncitations: ${r.citations.join(', ')}\n(${r.latency_ms} ms; generator: ${r.generator}. Recommendation only: the analyst decides.)`;
+}
+refresh();setInterval(refresh,3000);
+</script></body></html>

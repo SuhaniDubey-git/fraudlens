@@ -13,7 +13,10 @@ Fraud detection on the IEEE-CIS dataset with explainable scores (SHAP), a cost-b
 | Copilot with guardrails (template generator, no LLM) | Done |
 | Fraud-ring graph features | Done, no measurable gain |
 | Streaming stack (Redpanda, Redis, Postgres), scoring service, dashboard | Not built or not run yet |
+## Demo
 
+![Dashboard](docs/images/dashboard_overview.png)
+![Copilot](docs/images/copilot_answer.png)
 ## Headline results
 
 - Test PR-AUC 0.531 (random baseline 0.035, logistic regression 0.175), time-based split.

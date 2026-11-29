@@ -4,7 +4,7 @@ import sqlite3
 import time
 from contextlib import asynccontextmanager
 from types import SimpleNamespace
-
+from fastapi.responses import FileResponse
 import numpy as np
 import pandas as pd
 import shap
@@ -51,12 +51,15 @@ async def lifespan(app):
         t = time.time()
         warm(S.vel)
         print(f"warm-up done: {len(S.vel.state)} cards in {time.time() - t:.1f}s")
-    os.makedirs(os.path.dirname(DB_PATH) or ".", exist_ok=True)
+        os.makedirs(os.path.dirname(DB_PATH) or ".", exist_ok=True)
     S.db = sqlite3.connect(DB_PATH)
     S.db.execute("PRAGMA journal_mode=WAL")
     S.db.execute("PRAGMA synchronous=NORMAL")
     S.db.execute(SCHEMA)
+    S.db.execute("CREATE TABLE IF NOT EXISTS analyst_actions (transaction_id INTEGER, action TEXT, "
+                 "created_at TEXT DEFAULT CURRENT_TIMESTAMP)")
     S.db.commit()
+    S.copilot_index = None
     yield
     S.db.close()
 
@@ -127,3 +130,46 @@ async def score(ev: dict = Body(...)):
     return {"transaction_id": tid, "score": round(p, 5), "is_alert": alert, "reasons": reasons,
             "model_version": MODEL_VERSION if S.mode == "model" else "rules_only", "duplicate": False,
             "latency_ms": round((time.perf_counter() - t0) * 1000, 2)}
+@app.get("/")
+async def dashboard():
+    return FileResponse("services/scoring_service/dashboard.html")
+
+
+@app.get("/transactions")
+async def transactions(limit: int = 30):
+    rows = S.db.execute("SELECT transaction_id, amount, score, is_alert, true_label FROM scored_transactions "
+                        "ORDER BY rowid DESC LIMIT ?", (min(limit, 200),)).fetchall()
+    return [{"transaction_id": r[0], "amount": r[1], "score": r[2], "is_alert": bool(r[3])} for r in rows]
+
+
+@app.post("/actions")
+async def actions(body: dict = Body(...)):
+    if body.get("action") not in ("confirm_fraud", "mark_legit", "escalate") or "transaction_id" not in body:
+        raise HTTPException(422, "need transaction_id and action in confirm_fraud|mark_legit|escalate")
+    S.db.execute("INSERT INTO analyst_actions (transaction_id, action) VALUES (?,?)",
+                 (int(body["transaction_id"]), body["action"]))
+    S.db.commit()
+    return {"ok": True}
+
+
+@app.post("/copilot/{transaction_id}")
+async def copilot(transaction_id: int, body: dict = Body(default={})):
+    row = S.db.execute("SELECT amount, score, reasons FROM scored_transactions WHERE transaction_id=?",
+                       (transaction_id,)).fetchone()
+    if not row:
+        raise HTTPException(404, "transaction not scored yet")
+    question = str(body.get("question", ""))[:300] or None
+    if S.copilot_index is None:  # first call loads the embedding and reranker models
+        from rag.chunking import build_chunks
+        from rag.retrieve import Index
+        S.copilot_index = Index(build_chunks("structure"), "BAAI/bge-small-en-v1.5")
+    from rag.copilot import answer
+    reasons = json.loads(row[2])
+    st = S.vel.state  # card state is approximate here: the facts below use the stored amount only
+    tx = {"amount": row[0], "card_network": "unknown", "card_type": "unknown", "txns_last_hour": 0,
+          "txns_last_24h": 0, "prior_txns_on_card": 0}
+    t0 = time.perf_counter()
+    out, ev = answer(S.copilot_index, tx, reasons, score=row[1], threshold=S.threshold, question=question)
+    out["retrieved_ids"] = [e["id"] for e in ev]
+    out["latency_ms"] = round((time.perf_counter() - t0) * 1000)
+    return out
