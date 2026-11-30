@@ -1,64 +1,172 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><title>FraudLens</title>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FraudLens</title>
 <style>
- body{font-family:system-ui,sans-serif;margin:0;background:#f5f6f8;color:#1a1a1a}
- header{background:#1f2a44;color:#fff;padding:12px 20px;display:flex;justify-content:space-between}
- main{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px}
- section{background:#fff;border-radius:8px;padding:12px;box-shadow:0 1px 3px #0002}
- table{width:100%;border-collapse:collapse;font-size:13px}
- td,th{padding:4px 6px;border-bottom:1px solid #eee;text-align:left}
- tr.alert{background:#ffe9e9;cursor:pointer} tr.ok{cursor:pointer}
- .bar{height:12px;background:#d33;display:inline-block} .bar.neg{background:#3a7}
- button{margin-right:6px;padding:5px 10px;cursor:pointer}
- input{width:70%;padding:5px} pre{white-space:pre-wrap;font-size:12px}
+:root{color-scheme:dark;--panel:#1a1722;--line:#2d2a37;--ink:#ece8df;--mute:#8d8798;--hot:#ff6a2b;--brass:#c9a45c}
+*{box-sizing:border-box}
+body{margin:0;background:#0a090e;color:var(--ink);font:13px/1.45 "Segoe UI",system-ui,sans-serif;height:100vh;display:flex;padding:14px;gap:12px}
+h2,h3,.brand,.stat b{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif}
+.rail{width:46px;background:var(--panel);border-radius:14px;display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:10px}
+.rail b{width:26px;height:26px;border-radius:50%;border:2px solid var(--hot);display:grid;place-items:center;color:var(--hot);font:italic 700 15px Georgia;margin-bottom:8px}
+.rail i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:var(--mute);font-style:normal;cursor:pointer;transition:.2s}
+.rail i:hover,.rail i.on{background:#2d2a37;color:#fff}
+.main{flex:1;display:flex;flex-direction:column;gap:10px;min-width:0}
+.top{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.brand{font-size:20px;margin-right:12px}.brand em{font-size:14px;color:var(--mute);margin-left:10px}
+.pill{background:var(--panel);border-radius:20px;padding:6px 12px;color:var(--mute);white-space:nowrap}
+.pill b{color:var(--ink);font-weight:600;margin-left:6px;font-variant-numeric:tabular-nums}
+.pill.live{margin-left:auto;color:var(--brass)}
+.pill.live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:7px;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.bar{display:flex;gap:8px;align-items:center}
+.chip{background:var(--panel);border:0;color:var(--mute);padding:6px 14px;border-radius:20px;cursor:pointer;font:inherit;transition:.2s}
+.chip.on{background:var(--ink);color:#15131a}
+.tg{margin-left:auto;display:flex;gap:16px;color:var(--mute)}
+.tg label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.sw{width:34px;height:18px;border-radius:9px;background:#3a3644;position:relative;transition:.25s}
+.sw:after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.25s}
+input[type=checkbox]{display:none}input:checked+.sw{background:var(--hot)}input:checked+.sw:after{transform:translateX(16px)}
+.map{position:relative;flex:1;border-radius:18px;overflow:hidden;min-height:420px;background:radial-gradient(110% 70% at 50% 125%,#4a2a30 0,transparent 62%),linear-gradient(#1f1b2c,#100f16)}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.card{position:absolute;left:16px;top:16px;width:380px;max-height:calc(100% - 32px);overflow:auto;background:#1a1722ee;backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:14px;animation:rise .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.card h3{margin:0;font-size:17px;display:flex;align-items:center;gap:8px;font-weight:600}
+.tag{font:11px "Segoe UI";padding:2px 8px;border-radius:10px;background:#2c2618;color:var(--brass)}.tag.hot{background:#3d2014;color:var(--hot)}
+.q{color:var(--mute);margin:8px 0}
+.src{list-style:none;margin:0 0 10px;padding:0}
+.src li,.w{opacity:0;animation:fade .45s forwards}
+@keyframes fade{to{opacity:1}}
+.src li{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line)}
+.src b{color:var(--hot);margin-right:6px}.src i{font-style:normal;color:var(--brass)}
+.ans{margin:0 0 10px;font-size:14px;line-height:1.55}
+sup{color:var(--hot);font-size:10px;margin:0 1px}
+.stat{display:flex;align-items:baseline;gap:10px}.stat b{font-size:34px;color:var(--hot);font-weight:600}.stat span{color:var(--mute)}
+.prog{height:5px;background:#2d2a37;border-radius:3px;overflow:hidden;margin:4px 0 10px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brass),var(--hot));transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.why div{display:grid;grid-template-columns:96px 1fr 50px;gap:8px;align-items:center;margin:4px 0;font-size:12px}
+.why .f{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mute)}
+.why .b{height:8px;border-radius:4px;width:0;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.meta{color:var(--mute);font-size:11px;margin:6px 0}
+.acts,.ask{display:flex;gap:6px;margin:8px 0}
+button{border:0;padding:7px 12px;border-radius:9px;background:#2d2a37;color:var(--ink);cursor:pointer;font:inherit;transition:.2s}
+button:hover{background:#403b4d}.acts button{flex:1}.acts .f{background:#4a2418}.acts .l{background:#2c2a1a}
+.ask input{flex:1;min-width:0;background:#120f17;border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:7px;font:inherit}
+.queue{position:absolute;right:16px;top:16px;width:230px;display:flex;flex-direction:column;gap:6px}
+.queue div{background:#1a1722ee;border:1px solid var(--line);border-left:3px solid var(--hot);border-radius:10px;padding:7px 10px;cursor:pointer;animation:slide .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes slide{from{opacity:0;transform:translateX(30px)}}
+.queue small{color:var(--mute);display:block}
+.hint{position:absolute;right:16px;bottom:10px;color:var(--mute);font-size:11px}
+.view{display:none;position:absolute;inset:0;z-index:5;background:var(--panel);overflow:auto;padding:20px;animation:rise .35s cubic-bezier(.2,.8,.2,1)}
+.view h2{margin:0 0 12px;font-size:20px;font-weight:600}
+.view table{width:100%;border-collapse:collapse}
+.view td,.view th{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}
+.view th{color:var(--mute);font-weight:500}
+.view tr[data-id]{cursor:pointer}.view tr[data-id]:hover{background:#221e2c}
+.hr{display:grid;grid-template-columns:100px 1fr 40px;gap:10px;align-items:center;margin:10px 0;max-width:640px}
+.hb{height:12px;border-radius:6px;transform-origin:left;animation:grow .8s cubic-bezier(.2,.8,.2,1)}
+@keyframes grow{from{transform:scaleX(0)}}
+.mute{color:var(--mute)}
+@media(max-width:900px){.queue{display:none}.card{width:calc(100% - 32px)}.brand em{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.w,.src li{opacity:1!important}}
 </style></head><body>
-<header><b>FraudLens</b><span id="health"></span></header>
-<main>
- <section><h3>Live feed</h3>
-  <table id="feed"><tr><th>ID</th><th>Amount</th><th>Score</th></tr></table></section>
- <section><h3>Case</h3><div id="case">Click a transaction.</div></section>
- <section><h3>Alert queue</h3>
-  <table id="alerts"><tr><th>ID</th><th>Amount</th><th>Score</th></tr></table></section>
- <section><h3>Copilot</h3>
-  <input id="q" placeholder="Optional question, e.g. What should I do when evidence is weak?">
-  <button onclick="ask()">Ask</button><pre id="cop">Select a transaction first.</pre></section>
-</main>
+<nav class="rail"><b>f</b><i class="on" data-v="map" title="Threads">◈</i><i data-v="tx" title="Transactions">▦</i><i data-v="al" title="Alerts">⚑</i><i data-v="mt" title="Metrics">⌁</i><i data-v="st" title="Settings" style="margin-top:auto">⚙</i></nav>
+<div class="main">
+ <div class="top"><div class="brand">fraudlens<em>Follow every alert to its source.</em></div>
+  <span class="pill">Scored<b id="sN">0</b></span><span class="pill">Alerts<b id="sA">0</b></span>
+  <span class="pill">Alert rate<b id="sR">0%</b></span><span class="pill">Threshold<b>0.025</b></span>
+  <span class="pill live" id="mode">starting</span></div>
+ <div class="bar">
+  <button class="chip on" data-f="all">All</button><button class="chip" data-f="alert">Alerts</button><button class="chip" data-f="ok">Normal</button>
+  <div class="tg"><label>Pause on hover<input type="checkbox" id="tHov" checked><span class="sw"></span></label>
+  <label>Show trails<input type="checkbox" id="tTrail" checked><span class="sw"></span></label></div></div>
+ <div class="map" id="map"><canvas id="cv"></canvas>
+  <div class="card" id="card"><div class="mute">Hover the threads to freeze them, then click a bead to follow it. Orange loops are alerts.</div></div>
+  <div class="queue" id="queue"></div>
+  <div class="view" id="view"></div>
+  <div class="hint">Each bead is one transaction · bigger bead = larger amount</div></div>
+</div>
 <script>
-let cur=null;
-const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-async function j(u,o){return (await fetch(u,o)).json()}
-function rows(list){return list.map(t=>`<tr class="${t.is_alert?'alert':'ok'}" onclick="pick(${t.transaction_id})">
- <td>${t.transaction_id}</td><td>$${t.amount.toFixed(2)}</td><td>${t.score.toFixed(3)}</td></tr>`).join('')}
-async function refresh(){
- const h=await j('/health');
- document.getElementById('health').textContent=`mode: ${h.mode} | scored: ${h.rows_scored}`;
- const tx=await j('/transactions?limit=25');
- document.getElementById('feed').innerHTML='<tr><th>ID</th><th>Amount</th><th>Score</th></tr>'+rows(tx);
- const al=await j('/alerts?limit=25');
- document.getElementById('alerts').innerHTML='<tr><th>ID</th><th>Amount</th><th>Score</th></tr>'+
-  rows(al.map(a=>({...a,is_alert:true})));
- window._al=al;
-}
-async function pick(id){
- cur=id;
- const a=(window._al||[]).find(x=>x.transaction_id===id);
- let html=`<b>Transaction ${id}</b>`;
- if(a){
-  html+=` score ${a.score.toFixed(3)}<br><br>`;
-  const m=Math.max(...a.reasons.map(r=>Math.abs(r.shap)),0.01);
-  html+=a.reasons.map(r=>`<div>${esc(r.feature)} = ${r.value}<br><span class="bar ${r.shap<0?'neg':''}" style="width:${Math.abs(r.shap)/m*200}px"></span> ${r.shap}</div>`).join('');
- } else html+='<br>Not an alert, so no SHAP reasons were computed.';
- html+=`<br><button onclick="act('confirm_fraud')">Confirm fraud</button><button onclick="act('mark_legit')">Legit</button><button onclick="act('escalate')">Escalate</button>`;
- document.getElementById('case').innerHTML=html;
- document.getElementById('cop').textContent='Ready. Click Ask.';
-}
-async function act(a){await j('/actions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({transaction_id:cur,action:a})});alert('Saved: '+a)}
-async function ask(){
- if(!cur){return}
- document.getElementById('cop').textContent='Thinking (first call loads models)...';
- const r=await j('/copilot/'+cur,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:document.getElementById('q').value})});
- document.getElementById('cop').textContent=r.detail?r.detail:
-  `status: ${r.status}\npattern: ${r.likely_pattern} (confidence ${r.confidence})\n${r.summary}\naction: ${r.recommended_action}\ncitations: ${r.citations.join(', ')}\n(${r.latency_ms} ms; generator: ${r.generator}. Recommendation only: the analyst decides.)`;
-}
-refresh();setInterval(refresh,3000);
+const $=s=>document.querySelector(s),TH=.025;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let dots=[],sel=null,hov=null,live=false,filt='all',seen=new Set(),N=0,A=0,alerts={},all=[],view='map',mx=-99,my=-99,inside=false;
+const cv=$('#cv'),g=cv.getContext('2d'),bg=document.createElement('canvas'),K=8;let W,H;
+const fy=(k,x)=>H*(.14+.72*k/(K-1))+Math.sin(x/170+k*1.7)*16+Math.sin(x/61+k)*4;
+function size(){const r=$('#map').getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
+ bg.width=W;bg.height=H;const b=bg.getContext('2d');for(let k=0;k<K;k++){b.beginPath();for(let x=0;x<=W;x+=8)b.lineTo(x,fy(k,x));b.strokeStyle='#07060a';b.lineWidth=3;b.stroke();
+ b.beginPath();for(let x=0;x<=W;x+=8)b.lineTo(x,fy(k,x)-2);b.strokeStyle='#3a3548';b.lineWidth=1;b.stroke()}}
+addEventListener('resize',size);size();
+const show=d=>filt==='all'||(filt==='alert'?d.tx.alert:!d.tx.alert);
+function spawn(tx){dots.push({tx,k:Math.random()*K|0,x:-20,v:.5+Math.random()*.6,r:6+Math.min(8,Math.log10(1+tx.amt)*2.6),t:0});if(dots.length>90)dots.shift()}
+function frame(){g.clearRect(0,0,W,H);g.drawImage(bg,0,0,W,H);const tr=$('#tTrail').checked,pause=$('#tHov').checked&&inside&&view==='map';hov=null;let m=30;
+ dots=dots.filter(d=>d.x<W+30);
+ for(const d of dots){if(!pause)d.x+=d.v;d.t++;d.y=fy(d.k,d.x);const k=Math.hypot(d.x-mx,d.y-my);if(inside&&k<m&&show(d)){m=k;hov=d}}
+ for(const d of dots){const on=show(d),hot=d.tx.alert,c=hot?'#ff6a2b':'#c9a45c';g.globalAlpha=on?1:.15;
+  if(tr){const gr=g.createLinearGradient(d.x,d.y,d.x-40,fy(d.k,d.x-40));gr.addColorStop(0,c);gr.addColorStop(1,'transparent');g.strokeStyle=gr;g.lineWidth=2.5;g.beginPath();g.moveTo(d.x,d.y);g.lineTo(d.x-40,fy(d.k,d.x-40));g.stroke()}
+  if(hot){g.save();g.translate(d.x,d.y);g.rotate(d.t/45);g.strokeStyle='#ff6a2b';g.lineWidth=2;g.setLineDash([12,7]);g.beginPath();g.ellipse(0,0,d.r+8,d.r+4,0,0,7);g.stroke();g.restore()}
+  g.fillStyle=c;g.beginPath();g.arc(d.x,d.y,d.r,0,7);g.fill();
+  if(d===hov||(sel&&d.tx.id===sel.id)){g.strokeStyle='#ece8df';g.lineWidth=2;g.beginPath();g.arc(d.x,d.y,d.r+13,0,7);g.stroke()}}
+ g.globalAlpha=1;
+ if(hov){const t='#'+hov.tx.id+'  $'+hov.tx.amt.toFixed(2)+'  score '+hov.tx.score.toFixed(3);g.font='12px Segoe UI';const w=g.measureText(t).width+16,x=Math.min(W-w-8,hov.x+16),y=Math.max(8,hov.y-40);
+  g.fillStyle='#ece8df';g.beginPath();g.roundRect(x,y,w,24,8);g.fill();g.fillStyle='#15131a';g.fillText(t,x+8,y+16)}
+ cv.style.cursor=hov?'pointer':'default';requestAnimationFrame(frame)}frame();
+cv.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;inside=true});
+cv.addEventListener('mouseleave',()=>inside=false);
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,m=34;
+ for(const d of dots){const k=Math.hypot(d.x-x,d.y-y);if(k<m&&show(d)){m=k;b=d}}if(b)pick(b.tx)});
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{filt=c.dataset.f;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c))});
+function stats(){$('#sN').textContent=N;$('#sA').textContent=A;$('#sR').textContent=N?(100*A/N).toFixed(1)+'%':'0%'}
+function ingest(tx){all.unshift(tx);if(all.length>500)all.pop();N++;if(tx.alert){A++;const q=$('#queue'),el=document.createElement('div');el.innerHTML='<b>#'+tx.id+'</b> $'+tx.amt.toFixed(2)+'<small>score '+tx.score.toFixed(3)+'</small>';el.onclick=()=>pick(tx);q.prepend(el);while(q.children.length>5)q.lastChild.remove()}spawn(tx);stats()}
+const FE=['C14','C13','TransactionAmt','card_cnt_1h','V258','C1','card_n_prev','P_emaildomain','M4','D2'];
+function fake(){const id=3489000+N,amt=Math.round(Math.exp(3+Math.random()*2.6)*100)/100,alert=Math.random()<.16,score=alert?.026+Math.random()**2*.5:Math.random()*.024,
+ reasons=alert?FE.slice().sort(()=>Math.random()-.5).slice(0,5).map((f,i)=>({feature:f,shap:+((i<3?1:-1)*(.7-i*.12)*(.6+Math.random()*.6)).toFixed(3),effect:i<3?'raises risk':'lowers risk'})).sort((a,b)=>Math.abs(b.shap)-Math.abs(a.shap)):[];
+ return{id,amt,score,alert,reasons}}
+function words(el,t){el.innerHTML=t.split(' ').map((w,i)=>`<span class="w" style="animation-delay:${i*22}ms">${esc(w).replace(/\[(\d+)\]/g,'<sup>$1</sup>')}</span>`).join(' ')}
+function pick(tx){sel=tx;const ratio=tx.score/TH,rs=tx.reasons,n=rs.length;
+ const ans=(tx.alert?`Flagged at ${tx.score.toFixed(3)}, ${ratio.toFixed(1)}× the alert threshold [1]. `:`Scored ${tx.score.toFixed(3)}, below the 0.025 alert threshold [1]. `)+(n?`Strongest signals: ${rs.slice(0,3).map(r=>r.feature+' '+r.effect).join(', ')} [2]. `:'SHAP reasons are only computed for alerts. ')+'Built from model output. Ask the copilot for guidance.';
+ $('#card').innerHTML=`<h3>Transaction ${tx.id} <span class="tag ${tx.alert?'hot':''}">${tx.alert?'Alert':'Normal'}</span></h3>
+ <div class="q">› Why was this ${tx.alert?'flagged':'scored this way'}? · $${tx.amt.toFixed(2)} · ${live?'live service':'simulated'}</div>
+ <ol class="src" id="src"><li style="animation-delay:0ms"><span><b>1</b>Model score · ${tx.score.toFixed(3)}</span><i>✓ read</i></li><li style="animation-delay:220ms"><span><b>2</b>SHAP reasons · ${n?n+' features':'not computed'}</span><i>✓ read</i></li></ol>
+ <p class="ans" id="ans"></p>
+ <div class="stat"><b>${ratio.toFixed(1)}×</b><span>score vs alert threshold</span></div><div class="prog"><i id="pg"></i></div>
+ <div class="why" id="why"></div><div class="meta" id="meta">Built locally from model output · 2 sources</div>
+ <div class="acts"><button class="f" data-a="confirm_fraud">Confirm fraud</button><button class="l" data-a="mark_legit">Legit</button><button data-a="escalate">Escalate</button></div>
+ <div class="ask"><input id="q" placeholder="Ask the copilot (optional)"><button id="ask">Ask</button></div>`;
+ setTimeout(()=>words($('#ans'),ans),450);
+ const m=Math.max(...rs.map(r=>Math.abs(r.shap)),.01);
+ rs.forEach(r=>{const d=document.createElement('div');d.innerHTML=`<span class="f">${esc(r.feature)}</span><span><div class="b" style="background:${r.shap>0?'#ff6a2b':'#c9a45c'}"></div></span><span>${r.shap}</span>`;$('#why').append(d)});
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{$('#pg').style.width=Math.min(100,ratio*12)+'%';document.querySelectorAll('.why .b').forEach((b,i)=>b.style.width=Math.abs(rs[i].shap)/m*100+'%')}));
+ document.querySelectorAll('.acts button').forEach(b=>b.onclick=()=>{b.textContent='Saved ✓';if(live)fetch('/actions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({transaction_id:tx.id,action:b.dataset.a})})});
+ $('#ask').onclick=()=>ask(tx)}
+async function ask(tx){words($('#ans'),'Reading the playbooks and similar cases…');let r;
+ if(live){try{r=await(await fetch('/copilot/'+tx.id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:$('#q').value})})).json()}catch(e){}}
+ if(!r)r=tx.alert?{summary:'Similar past cases show rapid velocity.',recommended_action:'Temporarily block the card and contact the cardholder.',citations:['C-0562','playbooks#s2'],latency_ms:172,demo:1}:{summary:'No passage supports an action.',recommended_action:'No action needed.',citations:[],latency_ms:90,demo:1};
+ if(r.detail){words($('#ans'),String(r.detail));return}
+ const c=r.citations||[];c.forEach((x,i)=>$('#src').insertAdjacentHTML('beforeend',`<li style="animation-delay:${i*150}ms"><span><b>${i+3}</b>${esc(x)}</span><i>✓ read</i></li>`));
+ words($('#ans'),`${r.summary} Recommended: ${r.recommended_action} ${c.map((_,i)=>'['+(i+3)+']').join('')}${r.demo?' (demo answer)':''}`);
+ $('#meta').textContent=`Answered in ${r.latency_ms} ms · ${2+c.length} sources · recommendation only, the analyst decides`}
+const V=$('#view'),badge=t=>`<span class="tag ${t.alert?'hot':''}">${t.alert?'Alert':'Normal'}</span>`;
+const table=rows=>rows.length?`<table><tr><th>ID</th><th>Amount</th><th>Score</th><th>Status</th></tr>`+rows.map(t=>`<tr data-id="${t.id}"><td>${t.id}</td><td>$${t.amt.toFixed(2)}</td><td>${t.score.toFixed(3)}</td><td>${badge(t)}</td></tr>`).join('')+`</table>`:'<p class="mute">Nothing here yet. Run the load test to send events.</p>';
+function renderView(){
+ if(view==='map'){V.style.display='none';return}
+ V.style.display='block';let h='';
+ if(view==='tx')h='<h2>Transactions (latest 100)</h2>'+table(all.slice(0,100));
+ else if(view==='al')h='<h2>Alerts (latest 100)</h2>'+table(all.filter(t=>t.alert).slice(0,100));
+ else if(view==='mt'){const bins=[['below 0.025',0,.025],['0.025 to 0.05',.025,.05],['0.05 to 0.1',.05,.1],['0.1 to 0.2',.1,.2],['0.2 and up',.2,9]],
+  c=bins.map(b=>all.filter(t=>t.score>=b[1]&&t.score<b[2]).length),m=Math.max(...c,1);
+  h='<h2>Score distribution</h2>'+bins.map((b,i)=>`<div class="hr"><span>${b[0]}</span><div class="hb" style="width:${c[i]/m*100}%;background:${i?'#ff6a2b':'#c9a45c'}"></div><span>${c[i]}</span></div>`).join('')+`<p class="mute">Alert threshold 0.025. ${all.length} transactions in this session.</p>`}
+ else h=`<h2>Settings</h2><p class="mute">Source: ${live?'live scoring service':'simulated stream'}<br>Alert threshold: 0.025 (cost-based, assumed $5 review cost)</p><button id="clr">Clear feed</button>`;
+ V.innerHTML=h;
+ V.querySelectorAll('tr[data-id]').forEach(r=>r.onclick=()=>{const t=all.find(x=>String(x.id)===r.dataset.id);setView('map');if(t)pick(t)});
+ const b=$('#clr');if(b)b.onclick=()=>{all=[];dots=[];N=A=0;sel=null;$('#queue').innerHTML='';stats();b.textContent='Cleared'}}
+function setView(v){view=v;document.querySelectorAll('.rail i[data-v]').forEach(i=>i.classList.toggle('on',i.dataset.v===v));renderView()}
+document.querySelectorAll('.rail i[data-v]').forEach(i=>i.onclick=()=>setView(i.dataset.v));
+setInterval(()=>{if(view==='tx'||view==='al'){const s=V.scrollTop;renderView();V.scrollTop=s}},2500);
+setInterval(()=>{if(live&&all.length&&view==='map'&&!(inside&&$('#tHov').checked))spawn(all[Math.random()*Math.min(all.length,60)|0])},900);
+async function poll(){try{const t=await(await fetch('/transactions?limit=25')).json(),a=await(await fetch('/alerts?limit=60')).json();live=true;
+ a.forEach(x=>alerts[x.transaction_id]=x);
+ t.reverse().forEach(r=>{if(!seen.has(r.transaction_id)){seen.add(r.transaction_id);ingest({id:r.transaction_id,amt:r.amount,score:r.score,alert:r.is_alert,reasons:(alerts[r.transaction_id]||{}).reasons||[]})}})}catch(e){live=false}
+ $('#mode').textContent=live?'Live: scoring service':'Demo: simulated stream'}
+poll();setInterval(poll,2500);
+setInterval(()=>{if(!live)ingest(fake())},900);
 </script></body></html>
